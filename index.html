@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lightwork — Photography lessons for the Sony α57</title>
+<meta name="description" content="Step-by-step photography lessons and practice sessions for the Sony α57.">
+<meta name="theme-color" content="#121110">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/logo.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121110; --bg2:#171513; --surface:#1d1a17; --surface2:#26221e; --line:#34302a;
+  --text:#f4eee5; --muted:#a59c90; --dim:#776f65;
+  --amber:#f2a04e; --amber2:#ffd27f; --rose:#e0644f; --teal:#6cc3b5; --violet:#a99cf0; --green:#7fcf8a;
+  --grad:linear-gradient(120deg,#ffd27f 0%,#f2a04e 50%,#e0644f 100%);
+  --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.35);
+  --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(1200px 600px at 85% -10%,rgba(242,160,78,.10),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(108,195,181,.06),transparent 60%),var(--bg);background-attachment:fixed}
+a{color:var(--amber2)}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(18,17,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand img{width:34px;height:34px}
+.brand b{font-family:var(--serif);font-size:1.35rem;font-weight:600;letter-spacing:-.01em}
+.brand small{display:block;font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:-4px}
+nav.tabs{margin-left:auto;display:flex;gap:4px}
+nav.tabs a{display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500}
+nav.tabs a svg{width:18px;height:18px}
+nav.tabs a.on{background:var(--surface2);color:var(--text)}
+nav.tabs a:hover{color:var(--text)}
+@media (max-width:760px){
+  header.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(18,17,16,.97)}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;justify-content:space-around;background:rgba(23,21,19,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + var(--safe-b))}
+  nav.tabs a{flex-direction:column;gap:2px;font-size:.68rem;padding:6px 8px;border-radius:12px}
+  nav.tabs a svg{width:22px;height:22px}
+  nav.tabs a.on{background:transparent;color:var(--amber)}
+  main{padding-bottom:calc(90px + var(--safe-b))}
+}
+main{padding-top:22px;padding-bottom:60px}
+
+/* generic */
+.card{background:linear-gradient(180deg,var(--surface),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:600;cursor:pointer;text-decoration:none;font-size:.95rem}
+.btn.primary{background:var(--grad);color:#1b130b}
+.btn.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+.btn.done{background:rgba(127,207,138,.14);color:var(--green);border:1px solid rgba(127,207,138,.35)}
+.btn svg{width:18px;height:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip svg{width:13px;height:13px}
+.chip.lesson{color:var(--amber2);border-color:rgba(242,160,78,.35);background:rgba(242,160,78,.08)}
+.chip.practice{color:var(--teal);border-color:rgba(108,195,181,.35);background:rgba(108,195,181,.08)}
+.chip.camera{color:#f1c9a0}
+.chip.seeing{color:#b9e3dc}
+.chip.level{color:var(--violet);border-color:rgba(169,156,240,.35);background:rgba(169,156,240,.08)}
+
+/* home */
+.hero{position:relative;overflow:hidden;padding:28px 24px 26px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(242,160,78,.16),rgba(224,100,79,.06) 50%,rgba(29,26,23,.6)),var(--surface)}
+.hero h1{font-size:clamp(1.9rem,5vw,2.7rem);margin:.2em 0 .25em}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:34em;color:#d8cfc3;margin:0 0 18px}
+.hero .mark{position:absolute;right:-50px;top:-40px;width:250px;opacity:.13;pointer-events:none}
+.ringrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;width:78px;height:78px;border-radius:50%;background:conic-gradient(var(--amber) calc(var(--p)*1%),var(--surface2) 0);display:grid;place-items:center;flex:none}
+.ring span{width:62px;height:62px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-weight:700;font-size:1.05rem}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.stats div b{display:block;font-size:1.35rem;font-family:var(--serif)}
+.stats div span{font-size:.8rem;color:var(--muted)}
+.next{display:flex;gap:16px;align-items:center;margin-top:18px;text-decoration:none;color:var(--text)}
+.next .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--grad);color:#1b130b}
+.next .ic svg{width:26px;height:26px}
+.next h3{margin:2px 0 0;font-size:1.2rem}
+.next .go{margin-left:auto;color:var(--amber)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.how div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.how b{display:block;font-family:var(--serif);font-size:1.05rem}
+.how span{font-size:.85rem;color:var(--muted)}
+@media(max-width:560px){.how{grid-template-columns:1fr}}
+h2.sec{font-size:1.45rem;margin:34px 0 12px}
+.unitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.unitcard{display:block;text-decoration:none;color:var(--text);padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:transform .15s,border-color .15s}
+.unitcard:hover{transform:translateY(-2px);border-color:#4a4239}
+.unitcard .n{font-family:var(--serif);color:var(--amber);font-size:.9rem}
+.unitcard h4{margin:2px 0 6px;font-size:1.05rem}
+.bar{height:5px;background:var(--surface2);border-radius:9px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--grad);border-radius:9px}
+
+/* course */
+.unit{margin:0 0 26px}
+.unit header{display:flex;align-items:flex-end;gap:12px;margin-bottom:10px}
+.unit header .num{font-family:var(--serif);font-size:2.4rem;line-height:1;color:transparent;-webkit-text-stroke:1px #6a5f52}
+.unit header h2{margin:0;font-size:1.4rem}
+.unit header p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.items{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.item{display:flex;align-items:center;gap:14px;padding:13px 16px;text-decoration:none;color:var(--text);border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item:hover{background:var(--surface2)}
+.item .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;border:1.5px solid var(--line);color:var(--muted)}
+.item .dot svg{width:17px;height:17px}
+.item.lesson .dot{color:var(--amber2)}
+.item.practice .dot{color:var(--teal)}
+.item.isdone .dot{background:var(--green);border-color:var(--green);color:#10200f}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-weight:600;font-size:.97rem}
+.item .t span{font-size:.8rem;color:var(--muted)}
+.item .meta{font-size:.78rem;color:var(--dim);white-space:nowrap}
+
+/* reader */
+.crumb{font-size:.82rem;color:var(--muted);margin-bottom:10px}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--text)}
+.reader h1{font-size:clamp(1.8rem,5vw,2.5rem);margin:.15em 0 .2em}
+.reader .kick{font-size:1.1rem;color:#d4cabd;margin:0 0 14px;font-family:var(--serif);font-weight:500;font-style:italic}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.body{font-size:1.02rem}
+.body p,.body li{color:#e7dfd4}
+.body h3{font-size:1.3rem;margin:1.7em 0 .5em}
+.body h3::before{content:"";display:inline-block;width:18px;height:2px;background:var(--amber);vertical-align:middle;margin-right:10px;border-radius:2px}
+.body ul,.body ol{padding-left:1.3em}
+.body li{margin:.3em 0}
+.body ol.big li{margin:.7em 0}
+table.set{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0 18px;font-size:.92rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.set th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--surface2);padding:10px 12px;font-weight:600}
+table.set td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;color:#e7dfd4}
+table.set td:first-child{font-weight:600;color:var(--text)}
+table.set.compact{font-size:.83rem}
+table.set.compact td,table.set.compact th{padding:8px 9px}
+.tablewrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.callout{border-radius:14px;padding:14px 16px 14px 18px;margin:18px 0;border:1px solid var(--line);background:var(--surface);position:relative}
+.callout::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--amber)}
+.callout > b:first-child{display:block;font-family:var(--serif);font-size:1.02rem;margin-bottom:4px;color:var(--text)}
+.callout.a57{background:linear-gradient(135deg,rgba(242,160,78,.10),rgba(29,26,23,.6))}
+.callout.a57 > b:first-child::before{content:"α57 · ";color:var(--amber)}
+.callout.tip::before{background:var(--teal)}
+.callout.rule::before{background:var(--violet)}
+.callout.warn::before{background:var(--rose)}
+.callout ol,.callout ul{margin:.4em 0 0}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.pill-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.pill-card b{display:block;font-family:var(--serif);font-size:1.05rem}
+.pill-card span{font-size:.9rem;color:var(--muted)}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+.scale{display:flex;align-items:center;gap:14px;margin:16px 0;padding:16px;border-radius:14px;background:linear-gradient(90deg,rgba(242,160,78,.14),rgba(108,195,181,.10));border:1px solid var(--line);font-size:.9rem;text-align:center}
+.scale span{flex:1}
+.scale .arrow{flex:none;font-size:1.5rem;color:var(--muted)}
+.kelvin{display:flex;border-radius:14px;overflow:hidden;margin:12px 0 18px;border:1px solid var(--line)}
+.kelvin span{flex:1;background:var(--c);color:#1b130b;font-size:.74rem;font-weight:600;text-align:center;padding:10px 2px;line-height:1.3}
+
+/* practice */
+.goal{display:flex;gap:14px;align-items:flex-start}
+.goal .ic{width:42px;height:42px;border-radius:12px;background:rgba(108,195,181,.14);color:var(--teal);display:grid;place-items:center;flex:none}
+.goal .ic svg{width:22px;height:22px}
+.vary{display:flex;align-items:center;gap:12px;margin:16px 0;padding:14px 16px;border-radius:14px;background:rgba(169,156,240,.10);border:1px dashed rgba(169,156,240,.5)}
+.vary b{color:var(--violet);white-space:nowrap;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.setup li{margin:.35em 0}
+.steps{list-style:none;padding:0;margin:8px 0}
+.steps li{margin:0}
+.steps label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+.steps label:hover{background:var(--surface2)}
+.steps input{position:absolute;opacity:0;pointer-events:none}
+.steps .box{width:24px;height:24px;border-radius:8px;border:1.5px solid #5a5248;flex:none;display:grid;place-items:center;margin-top:1px;transition:.15s}
+.steps .box svg{width:15px;height:15px;opacity:0}
+.steps input:checked + .box{background:var(--teal);border-color:var(--teal);color:#0d1d1a}
+.steps input:checked + .box svg{opacity:1}
+.steps input:checked ~ .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(165,156,144,.5)}
+.steps input:focus-visible + .box{outline:2px solid var(--amber);outline-offset:2px}
+.stepcount{font-size:.85rem;color:var(--muted)}
+textarea.notes{width:100%;min-height:130px;resize:vertical;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--text);padding:14px;font:inherit;font-size:.95rem}
+textarea.notes:focus{outline:none;border-color:var(--amber)}
+.sect{margin-top:26px}
+.sect > h3{font-size:1.25rem;margin:0 0 8px}
+.review li{margin:.45em 0}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}
+.foot .nav{display:flex;gap:10px}
+.saved{font-size:.78rem;color:var(--green);opacity:0;transition:opacity .3s;margin-left:8px}
+.saved.on{opacity:1}
+
+/* guide */
+.guidegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.gcard{display:flex;gap:14px;align-items:center;padding:18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--text)}
+.gcard:hover{border-color:#4a4239}
+.gcard .ic{width:42px;height:42px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;color:var(--amber);flex:none}
+.gcard .ic svg{width:22px;height:22px}
+.gcard b{font-weight:600}
+.faq{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin:10px 0}
+.faq p{margin:.3em 0 0;color:var(--muted)}
+ul.checks{list-style:none;padding:0}
+ul.checks li{padding:9px 0 9px 30px;border-bottom:1px solid var(--line);position:relative}
+ul.checks li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:12px;border-radius:4px;border:1.5px solid var(--amber)}
+dl.gloss dt{font-weight:600;margin-top:12px;color:var(--amber2)}
+dl.gloss dd{margin:2px 0 0;color:#ddd4c8}
+ul.links li{margin:.5em 0}
+
+/* journal */
+.jentry{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin:10px 0}
+.jentry a{text-decoration:none;color:var(--text);font-weight:600}
+.jentry p{margin:.4em 0 0;white-space:pre-wrap;color:#ddd4c8;font-size:.95rem}
+.unitprog{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center;font-size:.88rem}
+.unitprog .bar{margin:0}
+
+/* simulator */
+.sim{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden;margin:18px 0}
+.sim .stage{position:relative;aspect-ratio:3/2;background:#000;overflow:hidden}
+.sim .stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sim .expo{position:absolute;inset:0;transition:filter .25s}
+.sim .noise{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;transition:opacity .25s;background-size:180px 180px}
+.sim .hud{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:18px;padding:8px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-variant-numeric:tabular-nums;font-size:.9rem;font-weight:600;color:#fff;letter-spacing:.02em}
+.sim .hud .warn{color:#ff8c7a;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.3}}
+.sim .meter{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(320px,80%);height:26px;background:rgba(0,0,0,.55);border-radius:999px;display:flex;align-items:center;padding:0 12px;font-size:.7rem;color:#ddd}
+.sim .meter .scl{position:relative;flex:1;height:100%;margin:0 8px}
+.sim .meter .scl i{position:absolute;top:8px;width:1px;height:10px;background:#888}
+.sim .meter .scl i.z{background:#fff;height:12px;top:7px}
+.sim .meter .scl b{position:absolute;top:4px;width:10px;height:18px;margin-left:-5px;border-radius:3px;background:var(--amber);transition:left .2s}
+.sim .controls{padding:16px 18px 18px;display:grid;gap:14px}
+.sim .row{display:grid;grid-template-columns:110px 1fr 76px;align-items:center;gap:12px}
+.sim .row label{font-size:.85rem;font-weight:600}
+.sim .row label small{display:block;color:var(--muted);font-weight:400;font-size:.72rem}
+.sim .row output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--amber2)}
+.sim .row.auto output{color:var(--muted)}
+.sim .row.auto input{opacity:.35}
+.sim input[type=range]{width:100%;accent-color:var(--amber);height:28px}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--surface2);color:var(--text);box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+.sim .tops{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.sim .read{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sim .read div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.sim .read span{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.sim .read b{font-size:.88rem}
+.sim .toggles{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.sim .toggles label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.sim .toggles input{accent-color:var(--amber);width:16px;height:16px}
+@media(max-width:560px){.sim .read{grid-template-columns:repeat(2,1fr)}.sim .row{grid-template-columns:84px 1fr 64px}}
+.ball{animation:roll 2.4s linear infinite}
+@keyframes roll{from{transform:translateX(-80px)}to{transform:translateX(680px)}}
+@media (prefers-reduced-motion:reduce){.ball{animation-duration:6s}}
+
+.fade{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+footer.site{color:var(--dim);font-size:.78rem;text-align:center;padding:10px 0 30px}
+@media(max-width:760px){footer.site{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#/"><img src="icons/mark.svg" alt=""><div><b>Lightwork</b><small>Sony α57 lessons</small></div></a>
+  <nav class="tabs" id="tabs"></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer class="site">Lightwork v<span id="ver"></span> · Progress is saved on this device</footer>
+
+<script src="lessons.js"></script>
+<script>
+const VERSION = "1.0.0";
+document.getElementById("ver").textContent = VERSION;
+
+/* ---------- icons ---------- */
+const I = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>',
+  course:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0Z"/><path d="M12 5.5V19"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m14.3 3.3-5.8 10M20.6 9.6 9.2 9.4M17.7 18.4 12 8.5M9.7 20.7l5.6-9.9M3.4 14.4l11.4.3M6.3 5.6l5.8 9.9"/></svg>',
+  guide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg>',
+  journal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M8 7h6M8 11h6M8 15h3"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  read:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0Z"/></svg>',
+  camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',
+  dial:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 12l3-3"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/><path d="M9 8h6"/></svg>',
+  wrench:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L13 18l-3.5 3.5a2 2 0 0 1-3-3L10 15l6.5-6.5a4 4 0 0 1-2-2Z"/></svg>',
+  reset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>',
+  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16M3 9.3h18M3 14.7h18"/></svg>',
+  abc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 6.5 7 10 17M4.2 13.5h4.6M13 7v10h3.5a2.5 2.5 0 0 0 0-5H13m0 0h3a2.5 2.5 0 0 0 0-5h-3"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
+};
+
+/* ---------- state ---------- */
+const KEY = "lightwork.v1";
+let S = load();
+function load(){ try{ return Object.assign({done:{},checks:{},notes:{}}, JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){ return {done:{},checks:{},notes:{}}; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+const ORDER = ITEMS.map(x=>x.id);
+const byId = Object.fromEntries(ITEMS.map(x=>[x.id,x]));
+const unitOf = id => UNITS.find(u=>u.id===byId[id].unit);
+const itemsIn = uid => ITEMS.filter(i=>i.unit===uid);
+const pct = () => Math.round(100*ITEMS.filter(i=>S.done[i.id]).length/ITEMS.length);
+const nextItem = () => ITEMS.find(i=>!S.done[i.id]);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const numIn = id => { const u=unitOf(id); return u.n + "." + (itemsIn(u.id).findIndex(i=>i.id===id)+1); };
+
+/* ---------- nav ---------- */
+const TABS=[["#/","Home","home"],["#/course","Course","course"],["#/play","Playground","play"],["#/guide","Guide","guide"],["#/journal","Journal","journal"]];
+function drawTabs(route){
+  const base = "#/"+(route.split("/")[1]||"");
+  const map = {"#/item":"#/course","#/unit":"#/course"};
+  const cur = map[base]||base;
+  document.getElementById("tabs").innerHTML = TABS.map(([h,t,ic])=>`<a href="${h}" class="${cur===h?'on':''}">${I[ic]}<span>${t}</span></a>`).join("");
+}
+
+/* ---------- views ---------- */
+function vHome(){
+  const nx = nextItem();
+  const lessons = ITEMS.filter(i=>i.type==="lesson"), prac = ITEMS.filter(i=>i.type==="practice");
+  const ld = lessons.filter(i=>S.done[i.id]).length, pd = prac.filter(i=>S.done[i.id]).length;
+  const started = ld+pd>0;
+  return `<section class="hero fade">
+    <img class="mark" src="icons/mark.svg" alt="">
+    <div class="eyebrow">Photography course · Sony α57</div>
+    <h1>Learn your camera.<br><em>Learn to see.</em></h1>
+    <p>Short lessons that explain each setting, followed by hands-on practice sessions. One setting at a time first, then putting them together. Alongside, the ideas that make a photo worth looking at.</p>
+    <div class="ringrow">
+      <div class="ring" style="--p:${pct()}"><span>${pct()}%</span></div>
+      <div class="stats">
+        <div><b>${ld}/${lessons.length}</b><span>lessons read</span></div>
+        <div><b>${pd}/${prac.length}</b><span>practices done</span></div>
+      </div>
+    </div>
+  </section>
+  ${nx?`<a class="card next fade" href="#/item/${nx.id}">
+     <div class="ic">${nx.type==="lesson"?I.read:I.camera}</div>
+     <div><div class="eyebrow">${started?"Continue":"Start here"} · ${numIn(nx.id)} ${nx.type==="lesson"?"Lesson":"Practice"}</div><h3>${esc(nx.title)}</h3><div class="muted" style="font-size:.88rem">${esc(nx.kicker)}</div></div>
+     <div class="go">${I.arrow}</div></a>`
+   :`<div class="card next"><div class="ic">${I.check}</div><div><h3>Course complete</h3><div class="muted">Keep the 30-day challenge going and revisit any practice.</div></div></div>`}
+  <div class="how">
+    <div><b>1 · Learn</b><span>Read a short lesson: what a setting does and when to change it.</span></div>
+    <div><b>2 · Practise</b><span>Go out with the camera. Change only what the practice says.</span></div>
+    <div><b>3 · Review</b><span>Look back at your photos with the review questions and jot notes.</span></div>
+  </div>
+  <h2 class="sec">Units</h2>
+  <div class="unitgrid">${UNITS.map(u=>{const its=itemsIn(u.id);const d=its.filter(i=>S.done[i.id]).length;return `<a class="unitcard" href="#/course#${u.id}"><div class="n">Unit ${u.n}</div><h4>${esc(u.title)}</h4><div class="muted" style="font-size:.84rem">${esc(u.blurb)}</div><div class="bar"><i style="width:${100*d/its.length}%"></i></div></a>`}).join("")}</div>`;
+}
+
+function itemRow(i){
+  const isL=i.type==="lesson";
+  return `<a class="item ${i.type} ${S.done[i.id]?'isdone':''}" href="#/item/${i.id}">
+    <div class="dot">${S.done[i.id]?I.check:(isL?I.read:I.camera)}</div>
+    <div class="t"><b>${esc(i.title)}</b><span>${isL?(i.track==="seeing"?"Seeing lesson":i.track==="both"?"Recipe lesson":"Camera lesson"):"Practice · "+esc(i.level)}</span></div>
+    <div class="meta">${i.mins} min</div></a>`;
+}
+function vCourse(){
+  return `<div class="fade"><div class="eyebrow">The course</div><h1 style="margin:.1em 0 .2em">${ITEMS.length} steps, 11 units</h1>
+  <p class="muted" style="margin-top:0">Each unit pairs a <b style="color:var(--amber2)">camera</b> lesson with a <b style="color:var(--teal)">practice</b>, then a <b style="color:#b9e3dc">seeing</b> lesson about what makes a good photo, then another practice. Early practices change one setting only. From Unit 9, you control several at once.</p>
+  ${UNITS.map(u=>`<section class="unit" id="${u.id}"><header><div class="num">${String(u.n).padStart(2,"0")}</div><div><h2>${esc(u.title)}</h2><p>${esc(u.blurb)}</p></div></header>
+  <div class="items">${itemsIn(u.id).map(itemRow).join("")}</div></section>`).join("")}</div>`;
+}
+
+function chipsFor(i){
+  const t = i.type==="lesson"
+    ? `<span class="chip lesson">${I.read} Lesson</span>`
+    : `<span class="chip practice">${I.camera} Practice</span><span class="chip level">${esc(i.level)}</span>`;
+  const tr = i.track==="camera"?`<span class="chip camera">${I.camera} Camera</span>`:i.track==="seeing"?`<span class="chip seeing">${I.eye} Seeing</span>`:`<span class="chip">${I.camera} + ${I.eye} Both</span>`;
+  return `<div class="chips">${t}${tr}<span class="chip">${I.clock} ${i.mins} min</span></div>`;
+}
+function footNav(i){
+  const k=ORDER.indexOf(i.id), prev=ITEMS[k-1], next=ITEMS[k+1];
+  const done=!!S.done[i.id];
+  return `<div class="foot">
+    <button class="btn ${done?'done':'primary'}" id="markDone">${done?I.check+" Completed":(i.type==="lesson"?I.check+" Mark as read":I.check+" Mark practice done")}</button>
+    <div class="nav">${prev?`<a class="btn ghost" href="#/item/${prev.id}" title="${esc(prev.title)}">${I.back}</a>`:""}${next?`<a class="btn ghost" href="#/item/${next.id}">Next ${I.arrow}</a>`:""}</div></div>`;
+}
+function vItem(id){
+  const i=byId[id]; if(!i) return vCourse();
+  const u=unitOf(id);
+  let html = `<article class="reader fade"><div class="crumb"><a href="#/course">Course</a> › <a href="#/course#${u.id}">Unit ${u.n} · ${esc(u.title)}</a> › ${numIn(id)}</div>${chipsFor(i)}
+  <h1>${esc(i.title)}</h1><p class="kick">${esc(i.kicker)}</p>`;
+  if(i.type==="lesson"){
+    html += `<div class="body">${i.body.replace(/<table/g,'<div class="tablewrap"><table').replace(/<\/table>/g,'</table></div>')}</div>`;
+    if(i.sim) html += `<div class="sect"><h3>Try it</h3><p class="muted" style="margin-top:0">A simplified camera. Change the settings and watch brightness, background blur, motion and grain.</p><div id="simHost"></div></div>`;
+  } else {
+    const checks=S.checks[id]||[]; const n=checks.filter(Boolean).length;
+    html += `<div class="card goal"><div class="ic">${I.target}</div><div><div class="eyebrow">Goal</div><div style="font-size:1.02rem">${i.goal}</div></div></div>
+    <div class="vary"><b>Change only</b><span>${i.vary}</span></div>
+    <div class="sect"><h3>Set up your camera</h3><ul class="setup body">${i.setup.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+    <div class="sect"><h3>${i.ongoing?"Assignments":"The exercise"} <span class="stepcount" id="stepcount">${n}/${i.steps.length}</span></h3>
+    <ul class="steps">${i.steps.map((s,k)=>`<li><label><input type="checkbox" data-k="${k}" ${checks[k]?"checked":""}><span class="box">${I.check}</span><span class="txt">${s}</span></label></li>`).join("")}</ul></div>
+    <div class="sect"><h3>Review your photos</h3><ul class="review body">${i.review.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+    <div class="sect"><h3>Notes <span class="saved" id="saved">Saved</span></h3><textarea class="notes" id="notes" placeholder="What worked, what didn't, settings you liked, what to try next…">${esc(S.notes[id]||"")}</textarea></div>`;
+  }
+  html += footNav(i) + `</article>`;
+  return html;
+}
+function bindItem(id){
+  const i=byId[id]; if(!i) return;
+  document.getElementById("markDone").onclick=()=>{ S.done[id]=!S.done[id]; save(); route(); };
+  if(i.type==="practice"){
+    document.querySelectorAll(".steps input").forEach(cb=>cb.onchange=()=>{
+      const arr=S.checks[id]||[]; arr[+cb.dataset.k]=cb.checked; S.checks[id]=arr; save();
+      document.getElementById("stepcount").textContent=arr.filter(Boolean).length+"/"+i.steps.length;
+    });
+    const ta=document.getElementById("notes"); let t;
+    ta.oninput=()=>{ clearTimeout(t); t=setTimeout(()=>{ S.notes[id]=ta.value; save(); const s=document.getElementById("saved"); s.classList.add("on"); setTimeout(()=>s.classList.remove("on"),1200);},400); };
+  }
+  if(i.sim) mountSim(document.getElementById("simHost"), {aperture:"A", shutter:"S", iso:"A", exposure:"M", together:"M"}[id]||"A");
+}
+
+function vPlay(){
+  return `<div class="fade"><div class="eyebrow">Playground</div><h1 style="margin:.1em 0 .2em">Exposure simulator</h1>
+  <p class="muted" style="margin-top:0">A simplified α57. Pick the light and a mode, then change settings and watch what happens: <b style="color:var(--text)">brightness</b> (all three), <b style="color:var(--text)">background blur</b> (aperture), <b style="color:var(--text)">motion blur</b> (shutter) and <b style="color:var(--text)">grain</b> (ISO). The meter at the top works like the one in your viewfinder.</p>
+  <div id="simHost"></div>
+  <div class="callout tip"><b>Things to try</b><ul>
+  <li>Mode A, Indoors: open the aperture as wide as it goes. Is the shutter still fast enough? Raise ISO until it is.</li>
+  <li>Mode S, Sunny: set 1/1000 to freeze the ball, then 1/30 to blur it.</li>
+  <li>Mode M, Dusk: try to get the meter to 0 without making the photo shaky or grainy. Then tick Tripod.</li>
+  </ul></div></div>`;
+}
+
+function vGuide(sec){
+  if(sec){ const g=GUIDE.find(x=>x.id===sec); if(g) return `<article class="reader fade"><div class="crumb"><a href="#/guide">Field guide</a> › ${esc(g.title)}</div><h1>${esc(g.title)}</h1><div class="body">${g.body.replace(/<table/g,'<div class="tablewrap"><table').replace(/<\/table>/g,'</table></div>')}</div><div class="foot"><a class="btn ghost" href="#/guide">${I.back} All guides</a></div></article>`; }
+  return `<div class="fade"><div class="eyebrow">Field guide</div><h1 style="margin:.1em 0 .2em">Quick reference</h1><p class="muted" style="margin-top:0">For when you're out with the camera and need an answer fast.</p>
+  <div class="guidegrid">${GUIDE.map(g=>`<a class="gcard" href="#/guide/${g.id}"><div class="ic">${I[g.icon]}</div><b>${esc(g.title)}</b></a>`).join("")}</div></div>`;
+}
+
+function vJournal(){
+  const entries=ITEMS.filter(i=>(S.notes[i.id]||"").trim());
+  return `<div class="fade"><div class="eyebrow">Journal</div><h1 style="margin:.1em 0 .4em">Progress & notes</h1>
+  <div class="card"><div class="unitprog">${UNITS.map(u=>{const its=itemsIn(u.id);const d=its.filter(i=>S.done[i.id]).length;return `<span>${u.n}. ${esc(u.title)}</span><div class="bar"><i style="width:${100*d/its.length}%"></i></div><span class="muted">${d}/${its.length}</span>`}).join("")}</div></div>
+  <h2 class="sec">Practice notes</h2>
+  ${entries.length?entries.map(i=>`<div class="jentry"><a href="#/item/${i.id}">${numIn(i.id)} · ${esc(i.title)}</a><p>${esc(S.notes[i.id])}</p></div>`).join(""):`<p class="muted">Notes you write in practice sessions appear here.</p>`}
+  <div class="foot" style="justify-content:flex-start"><button class="btn ghost" id="exp">Download notes</button><button class="btn ghost" id="rst">Reset progress</button></div></div>`;
+}
+function bindJournal(){
+  document.getElementById("exp").onclick=()=>{
+    const txt=ITEMS.filter(i=>(S.notes[i.id]||"").trim()).map(i=>`${numIn(i.id)} ${i.title}${S.done[i.id]?" (done)":""}\n${S.notes[i.id]}\n`).join("\n")||"No notes yet.";
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"})); a.download="lightwork-notes.txt"; a.click();
+  };
+  document.getElementById("rst").onclick=()=>{ if(confirm("Reset all progress, ticks and notes on this device? This can't be undone.")){ S={done:{},checks:{},notes:{}}; save(); route(); } };
+}
+
+/* ---------- simulator ---------- */
+const AP=[3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22];
+const SH=[30,15,8,4,2,1,1/2,1/4,1/8,1/15,1/30,1/60,1/125,1/250,1/500,1/1000,1/2000,1/4000];
+const ISOS=[100,200,400,800,1600,3200,6400,12800,16000];
+const SCENES={sun:{n:"Sunny",ev:15},shade:{n:"Shade",ev:12},indoor:{n:"Indoors",ev:8},dusk:{n:"Dusk",ev:5}};
+const fmtS=t=>t>=1?(t+'"'):("1/"+Math.round(1/t));
+let noiseURL=null;
+function makeNoise(){ if(noiseURL) return noiseURL; const c=document.createElement("canvas"); c.width=c.height=180; const x=c.getContext("2d"); const d=x.createImageData(180,180); for(let k=0;k<d.data.length;k+=4){const v=Math.random()*255; const r=Math.random()<.5; d.data[k]=v+(r?20:-20); d.data[k+1]=v; d.data[k+2]=v+(r?-20:20); d.data[k+3]=255;} x.putImageData(d,0,0); noiseURL=c.toDataURL(); return noiseURL; }
+let simN=0;
+function mountSim(host, mode){
+  const id="s"+(++simN);
+  const st={mode:mode||"A", scene:"shade", a:4, s:12, i:0, tripod:false, ss:true};
+  host.innerHTML=`<div class="sim">
+  <div class="stage">
+    <div class="expo" id="${id}x">
+    <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="${id}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4e6"/><stop offset=".7" stop-color="#f6d7a6"/><stop offset="1" stop-color="#f3b77c"/></linearGradient>
+        <filter id="${id}bg" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="${id}bgb" stdDeviation="6"/></filter>
+        <filter id="${id}fg" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="${id}fgb" stdDeviation="3"/></filter>
+        <filter id="${id}mv" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur id="${id}mvb" stdDeviation="0 0"/></filter>
+        <filter id="${id}sh" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur id="${id}shb" stdDeviation="0"/></filter>
+      </defs>
+      <g filter="url(#${id}sh)">
+      <g filter="url(#${id}bg)">
+        <rect width="600" height="400" fill="url(#${id}sky)"/>
+        <circle cx="470" cy="120" r="34" fill="#fff4d8"/>
+        <path d="M0 250 Q120 180 240 230 T480 210 T600 220 V400 H0Z" fill="#7d9a7a"/>
+        <path d="M0 280 Q150 230 300 265 T600 255 V400 H0Z" fill="#5f8460"/>
+        <g fill="#3f6b48"><circle cx="70" cy="215" r="38"/><circle cx="110" cy="195" r="30"/><circle cx="520" cy="215" r="40"/><circle cx="560" cy="200" r="28"/><circle cx="380" cy="230" r="26"/></g>
+        <g fill="#4a3a2c"><rect x="86" y="230" width="8" height="45"/><rect x="535" y="235" width="8" height="40"/></g>
+        <g stroke="#e9d9bd" stroke-width="5"><path d="M0 300 H600"/><path d="M0 318 H600"/></g>
+        <g fill="#e9d9bd">${Array.from({length:16},(_,k)=>`<rect x="${k*40+8}" y="290" width="7" height="40"/>`).join("")}</g>
+        <rect y="330" width="600" height="70" fill="#6f9a55"/>
+      </g>
+      <g class="ball"><circle cx="0" cy="300" r="16" fill="#e14b3b" filter="url(#${id}mv)"/></g>
+      <g>
+        <ellipse cx="300" cy="388" rx="70" ry="10" fill="rgba(0,0,0,.25)"/>
+        <rect x="270" y="245" width="60" height="110" rx="26" fill="#f2a04e"/>
+        <rect x="262" y="255" width="20" height="70" rx="10" fill="#e78f3e" transform="rotate(12 272 260)"/>
+        <rect x="318" y="255" width="20" height="70" rx="10" fill="#e78f3e" transform="rotate(-12 328 260)"/>
+        <rect x="280" y="340" width="16" height="45" rx="8" fill="#2f3b5c"/><rect x="304" y="340" width="16" height="45" rx="8" fill="#2f3b5c"/>
+        <circle cx="300" cy="215" r="34" fill="#f1c7a3"/>
+        <path d="M266 212 Q268 176 300 176 Q334 176 334 210 Q326 192 300 194 Q278 194 266 212Z" fill="#5a3a26"/>
+        <circle cx="288" cy="218" r="3.2" fill="#2b1d14"/><circle cx="312" cy="218" r="3.2" fill="#2b1d14"/>
+        <path d="M289 231 Q300 240 311 231" stroke="#a8503d" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+      <g filter="url(#${id}fg)" fill="#4f8a3f">
+        ${Array.from({length:22},(_,k)=>{const x=k*28-6;return `<path d="M${x} 400 Q${x+6} ${360-((k*37)%30)} ${x+14} ${350-((k*53)%25)} Q${x+12} 380 ${x+22} 400Z"/>`}).join("")}
+        <g fill="#f4d35e"><circle cx="60" cy="372" r="7"/><circle cx="530" cy="368" r="8"/><circle cx="150" cy="380" r="6"/></g>
+      </g>
+      </g>
+    </svg>
+    </div>
+    <div class="noise" id="${id}n" style="background-image:url(${makeNoise()})"></div>
+    <div class="meter"><span>−3</span><div class="scl">${[-3,-2,-1,0,1,2,3].map(v=>`<i class="${v?'':'z'}" style="left:${(v+3)/6*100}%"></i>`).join("")}<b id="${id}m"></b></div><span>+3</span></div>
+    <div class="hud" id="${id}h"></div>
+  </div>
+  <div class="controls">
+    <div class="tops">
+      <div class="seg" id="${id}sc">${Object.entries(SCENES).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join("")}</div>
+      <div class="seg" id="${id}md">${["A","S","M"].map(m=>`<button data-v="${m}">${m}</button>`).join("")}</div>
+    </div>
+    <div class="row" id="${id}ra"><label>Aperture<small>f-number</small></label><input type="range" min="0" max="${AP.length-1}" step="1"><output></output></div>
+    <div class="row" id="${id}rs"><label>Shutter<small>speed</small></label><input type="range" min="0" max="${SH.length-1}" step="1"><output></output></div>
+    <div class="row" id="${id}ri"><label>ISO<small>sensitivity</small></label><input type="range" min="0" max="${ISOS.length-1}" step="1"><output></output></div>
+    <div class="toggles"><label><input type="checkbox" id="${id}ss" checked> SteadyShot</label><label><input type="checkbox" id="${id}tp"> Tripod</label><span>Zoom: 35mm</span></div>
+    <div class="read"><div><span>Brightness</span><b id="${id}r1"></b></div><div><span>Background</span><b id="${id}r2"></b></div><div><span>Moving ball</span><b id="${id}r3"></b></div><div><span>Grain</span><b id="${id}r4"></b></div></div>
+  </div></div>`;
+  const $=s=>document.getElementById(id+s);
+  const ra=$("ra").querySelector("input"), rs=$("rs").querySelector("input"), ri=$("ri").querySelector("input");
+  const nearest=(arr,v,f)=>{let b=0,bd=1e9;arr.forEach((x,k)=>{const d=Math.abs(f(x)-f(v));if(d<bd){bd=d;b=k}});return b;};
+  function solve(){
+    const ev=SCENES[st.scene].ev, isoAdj=Math.log2(ISOS[st.i]/100);
+    st.warn=null;
+    if(st.mode==="A"){ const t=AP[st.a]**2/2**(ev+isoAdj); st.s=nearest(SH,t,Math.log2); if(t>30*1.4||t<1/4000/1.4) st.warn="s"; }
+    if(st.mode==="S"){ const N=Math.sqrt(SH[st.s]*2**(ev+isoAdj)); st.a=nearest(AP,N,Math.log2); if(N<3.5/1.19||N>22*1.19) st.warn="a"; }
+  }
+  function draw(){
+    solve();
+    const N=AP[st.a], t=SH[st.s], iso=ISOS[st.i], ev=SCENES[st.scene].ev;
+    const evSet=Math.log2(N*N/t)-Math.log2(iso/100);
+    const d=ev-evSet; // + = brighter than correct (overexposed)
+    ra.value=st.a; rs.value=st.s; ri.value=st.i;
+    $("ra").querySelector("output").textContent="f/"+N; $("rs").querySelector("output").textContent=fmtS(t); $("ri").querySelector("output").textContent=iso;
+    $("ra").classList.toggle("auto",st.mode==="S"); $("rs").classList.toggle("auto",st.mode==="A");
+    ra.disabled=st.mode==="S"; rs.disabled=st.mode==="A";
+    const dc=Math.max(-4,Math.min(4,d));
+    const br=Math.pow(2,dc*0.85);
+    $("x").style.filter=`brightness(${br.toFixed(3)}) contrast(${dc>1?(1-Math.min(.35,(dc-1)*.12)).toFixed(2):1}) saturate(${dc<-1.5?.75:1})`;
+    const bgBlur=Math.max(0,8.5*Math.pow(3.5/N,1.45)-.25);
+    $("bgb").setAttribute("stdDeviation",bgBlur.toFixed(2));
+    $("fgb").setAttribute("stdDeviation",(bgBlur*.55).toFixed(2));
+    const mv=Math.min(70,430*t);
+    $("mvb").setAttribute("stdDeviation",mv.toFixed(2)+" 0");
+    const limit=1/50*(st.ss?4:1);
+    const shake=st.tripod?0:(t>limit?Math.min(7,Math.log2(t/limit)*1.4+0.6):0);
+    $("shb").setAttribute("stdDeviation",shake.toFixed(2));
+    const nz=Math.max(0,Math.min(1,Math.log2(iso/100)/7.3));
+    $("n").style.opacity=(nz*0.62+(dc<-1?Math.min(.25,(-dc-1)*.08):0)).toFixed(3);
+    $("m").style.left=((Math.max(-3,Math.min(3,d))+3)/6*100)+"%";
+    $("h").innerHTML=`<span>${st.mode}</span><span class="${st.warn==='s'?'warn':''}">${fmtS(t)}</span><span class="${st.warn==='a'?'warn':''}">F${N}</span><span>ISO ${iso}</span>`;
+    const r=(x)=>x;
+    $("r1").textContent=Math.abs(d)<.4?"Correct":d>0?(d>1.5?"Far too bright":"Too bright"):(d<-1.5?"Far too dark":"Too dark");
+    $("r2").textContent=bgBlur>5?"Very soft":bgBlur>2.2?"Soft":bgBlur>.8?"Slightly soft":"Sharp";
+    $("r3").textContent=shake>1.2?"Shaky photo":mv<1?"Frozen":mv<5?"Slight blur":mv<20?"Blurred":"Streaked";
+    $("r4").textContent=iso<=400?"Clean":iso<=1600?"Very low":iso<=3200?"Some grain":iso<=6400?"Grainy":"Heavy grain";
+    $("sc").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===st.scene));
+    $("md").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===st.mode));
+  }
+  // sensible starting point for M: match scene
+  function matchM(){ const ev=SCENES[st.scene].ev; const t=AP[st.a]**2/2**(ev+Math.log2(ISOS[st.i]/100)); st.s=nearest(SH,t,Math.log2); }
+  ra.oninput=()=>{st.a=+ra.value;draw()}; rs.oninput=()=>{st.s=+rs.value;draw()}; ri.oninput=()=>{st.i=+ri.value;draw()};
+  $("sc").onclick=e=>{const v=e.target.dataset.v;if(!v)return;st.scene=v; st.i={sun:0,shade:1,indoor:4,dusk:6}[v]; if(st.mode==="M")matchM(); draw();};
+  $("md").onclick=e=>{const v=e.target.dataset.v;if(!v)return;st.mode=v;draw();};
+  $("ss").onchange=e=>{st.ss=e.target.checked;draw()}; $("tp").onchange=e=>{st.tripod=e.target.checked;draw()};
+  st.i=1; if(st.mode==="M") matchM(); draw();
+}
+
+/* ---------- router ---------- */
+function route(){
+  const h=location.hash||"#/";
+  const [path,anchor]=h.split("#").slice(1).join("#").split("#");
+  const parts=(path||"/").split("/").filter(Boolean);
+  const app=document.getElementById("app");
+  drawTabs("#/"+parts.join("/"));
+  let after=null;
+  switch(parts[0]){
+    case "course": app.innerHTML=vCourse(); break;
+    case "item": app.innerHTML=vItem(parts[1]); after=()=>bindItem(parts[1]); break;
+    case "play": app.innerHTML=vPlay(); after=()=>mountSim(document.getElementById("simHost"),"A"); break;
+    case "guide": app.innerHTML=vGuide(parts[1]); break;
+    case "journal": app.innerHTML=vJournal(); after=bindJournal; break;
+    default: app.innerHTML=vHome();
+  }
+  if(after) after();
+  if(anchor){ const el=document.getElementById(anchor); if(el){ el.scrollIntoView({block:"start"}); window.scrollBy(0,-76); return; } }
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();
+
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+</script>
+</body>
+</html>
